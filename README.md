@@ -1,43 +1,87 @@
-# Astro Starter Kit: Minimal
+# onelink
 
-```sh
-pnpm create astro@latest -- --template minimal
+A minimal, fast link-in-bio page built with Astro and Tailwind CSS. Deploys to Cloudflare Workers.
+
+## Features
+
+- Dark/light theme with system preference detection and View Transitions
+- Staggered animations on page load (respects `prefers-reduced-motion`)
+- Bio supports markdown
+- Links configurable via JSON
+- Static site — fast and cheap to host
+
+## Setup
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open http://localhost:4321
 
-## 🚀 Project Structure
+## Customization
 
-Inside of your Astro project, you'll see the following folders and files:
+### Your info and links
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Edit `src/data/links.json`:
+
+```json
+{
+  "name": "Your Name",
+  "avatar": "/avatar.webp",
+  "sections": [
+    {
+      "title": "Connect",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/you", "icon": "github" }
+      ]
+    }
+  ]
+}
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Your bio
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Edit `src/content/bio/index.md` — supports full markdown including links.
 
-Any static assets, like images, can be placed in the `public/` directory.
+### Available icons
 
-## 🧞 Commands
+`github`, `x`, `linkedin`, `globe`, `file-text`, `mail`, `link`
 
-All commands are run from the root of the project, from a terminal:
+Add more in `src/components/Icons.astro`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+### Colors
 
-## 👀 Want to learn more?
+Edit the theme variables in `src/styles/global.css`:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```css
+@theme {
+  --color-accent: #f97316;
+  --color-bg-light: #fafaf9;
+  --color-bg-dark: #0c0a09;
+  /* ... */
+}
+```
+
+## Deploy to Cloudflare
+
+1. Install wrangler: `pnpm add -g wrangler`
+2. Login: `wrangler login`
+3. Deploy: `pnpm deploy`
+
+## Commands
+
+| Command        | Action                              |
+| :------------- | :---------------------------------- |
+| `pnpm dev`     | Start dev server at localhost:4321  |
+| `pnpm build`   | Build to `./dist/`                  |
+| `pnpm preview` | Preview build locally               |
+| `pnpm deploy`  | Build and deploy to Cloudflare      |
+
+## Analytics
+
+To enable Cloudflare Web Analytics, uncomment and add your token in `src/layouts/Layout.astro`:
+
+```html
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN"}'></script>
+```
