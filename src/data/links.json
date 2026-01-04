@@ -1,0 +1,22 @@
+{
+  "name": "Jonas Eriksson",
+  "avatar": "/avatar.webp",
+  "sections": [
+    {
+      "title": "Connect",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/jonaseriksson84", "icon": "github" },
+        { "label": "X", "url": "https://x.com/jonaseriksson84", "icon": "x" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/jonas-eriksson-81821230/", "icon": "linkedin" },
+        { "label": "Email", "url": "mailto:jonaseriksson84@gmail.com", "icon": "mail" }
+      ]
+    },
+    {
+      "title": "Work",
+      "links": [
+        { "label": "Personal Site", "url": "https://www.mynameisjonas.dev", "icon": "globe" },
+        { "label": "Download CV", "url": "/cv.pdf", "icon": "file-text" }
+      ]
+    }
+  ]
+}

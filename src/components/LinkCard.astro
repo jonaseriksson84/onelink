@@ -1,0 +1,73 @@
+---
+import Icons from './Icons.astro';
+
+interface Props {
+  label: string;
+  url: string;
+  icon?: string;
+  delay?: number;
+}
+
+const { label, url, icon = 'link', delay = 0 } = Astro.props;
+const delayClass = `delay-${Math.min(delay, 8)}`;
+const isExternal = url.startsWith('http');
+---
+
+<a
+  href={url}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'link-card',
+    'animate-fade-in-up',
+    delayClass,
+  ]}
+  data-link={label}
+>
+  <Icons name={icon} class="w-5 h-5 flex-shrink-0" />
+  <span class="font-medium">{label}</span>
+</a>
+
+<style>
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-surface-light);
+    border-radius: 0.75rem;
+    border: 2px solid transparent;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    transition: all 0.2s ease;
+    color: var(--color-text-light);
+  }
+
+  :global(html.dark) .link-card {
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-dark);
+  }
+
+  .link-card :global(svg) {
+    color: var(--color-accent);
+    opacity: 0.7;
+    transition: all 0.2s ease;
+  }
+
+  .link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+    border-color: var(--color-accent);
+  }
+
+  .link-card:hover :global(svg) {
+    opacity: 1;
+  }
+
+  .link-card:hover span {
+    color: var(--color-accent);
+  }
+
+  .link-card:active {
+    transform: translateY(0);
+  }
+</style>

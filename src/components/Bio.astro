@@ -1,0 +1,70 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<div class="text-center animate-fade-in-up delay-1">
+  <h1 class="text-2xl font-bold tracking-tight text-text-light dark:text-text-dark">
+    {name}
+  </h1>
+  <div class="bio-text mt-2">
+    <slot />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.bio-text a').forEach((link) => {
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
+  });
+</script>
+
+<style>
+  .text-text-light {
+    color: var(--color-text-light);
+  }
+  
+  :global(html.dark) .dark\:text-text-dark {
+    color: var(--color-text-dark);
+  }
+  
+  .bio-text {
+    color: var(--color-text-muted-light);
+  }
+  
+  :global(html.dark) .bio-text {
+    color: var(--color-text-muted-dark);
+  }
+  
+  .bio-text :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+  }
+  
+  .bio-text :global(a:hover) {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+  
+  .bio-text :global(strong) {
+    font-weight: 600;
+    color: var(--color-text-light);
+  }
+  
+  :global(html.dark) .bio-text :global(strong) {
+    color: var(--color-text-dark);
+  }
+  
+  .bio-text :global(em) {
+    font-style: italic;
+  }
+  
+  .bio-text :global(p) {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,1 @@
+I'm a software engineer with 15 years of professional experience. I'm currently working as a full stack developer, tech lead and manager at Embark Studios AB. You might've heard about our games [ARC Raiders](https://arcraiders.com) and [THE FINALS](https://reachthefinals.com).

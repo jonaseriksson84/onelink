@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Avatar from '../components/Avatar.astro';
+import Bio from '../components/Bio.astro';
+import LinkSection from '../components/LinkSection.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { getEntry, render } from 'astro:content';
+import linksData from '../data/links.json';
+
+const { name, avatar, sections } = linksData;
+const bioEntry = await getEntry('bio', 'index');
+const { Content } = await render(bioEntry);
+---
+
+<Layout title={`${name} | Links`} description="My links and socials">
+  <ThemeToggle />
+  
+  <main class="min-h-screen flex items-center justify-center px-4 py-16">
+    <div class="w-full max-w-md space-y-8">
+      <!-- Profile -->
+      <div class="space-y-4">
+        <Avatar src={avatar} alt={name} />
+        <Bio name={name}>
+          <Content />
+        </Bio>
+      </div>
+
+      <!-- Link Sections -->
+      <div class="space-y-6">
+        {sections.map((section, i) => (
+          <LinkSection
+            title={section.title}
+            links={section.links}
+            baseDelay={2 + i * 4}
+          />
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>

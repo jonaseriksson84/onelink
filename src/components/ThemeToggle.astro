@@ -1,0 +1,81 @@
+---
+import Icons from './Icons.astro';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle dark mode"
+  class="theme-toggle animate-fade-in-up delay-0"
+>
+  <Icons name="sun" class="w-5 h-5 sun-icon" />
+  <Icons name="moon" class="w-5 h-5 moon-icon" />
+</button>
+
+<style>
+  .theme-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-surface-light);
+    color: var(--color-text-light);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    border: none;
+    z-index: 50;
+  }
+
+  :global(html.dark) .theme-toggle {
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-dark);
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.1);
+    color: var(--color-accent);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+
+  /* Show sun in dark mode, moon in light mode */
+  .sun-icon {
+    display: none;
+  }
+
+  .moon-icon {
+    display: block;
+  }
+
+  :global(html.dark) .sun-icon {
+    display: block;
+  }
+
+  :global(html.dark) .moon-icon {
+    display: none;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  
+  toggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    const newTheme = isDark ? 'light' : 'dark';
+
+    // Use View Transitions API if available
+    if (document.startViewTransition) {
+      document.startViewTransition(() => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', newTheme);
+      });
+    } else {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', newTheme);
+    }
+  });
+</script>

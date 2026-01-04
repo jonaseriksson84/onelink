@@ -1,0 +1,60 @@
+---
+import LinkCard from './LinkCard.astro';
+
+interface Link {
+  label: string;
+  url: string;
+  icon?: string;
+}
+
+interface Props {
+  title: string;
+  links: Link[];
+  baseDelay?: number;
+}
+
+const { title, links, baseDelay = 2 } = Astro.props;
+---
+
+<section class="space-y-3">
+  <h2 
+    class:list={[
+      'section-title text-sm font-semibold uppercase tracking-wider animate-fade-in-up',
+      `delay-${baseDelay}`,
+    ]}
+  >
+    <span class="accent-dot"></span>
+    {title}
+  </h2>
+  <div class="space-y-2">
+    {links.map((link, i) => (
+      <LinkCard
+        label={link.label}
+        url={link.url}
+        icon={link.icon}
+        delay={baseDelay + 1 + i}
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted-light);
+  }
+  
+  :global(html.dark) .section-title {
+    color: var(--color-text-muted-dark);
+  }
+  
+  .accent-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+</style>
